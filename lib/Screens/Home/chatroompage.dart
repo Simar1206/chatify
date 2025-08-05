@@ -41,13 +41,13 @@ class _ChatroompageState extends State<Chatroompage> {
     required String message,
   }) async {
     //*get current user
-    final _currentUserEmail = FirebaseAuth.instance.currentUser!.email!;
+    final currentUserEmail = FirebaseAuth.instance.currentUser!.email!;
     //*generate chat room id dynamically
-    final ChatRoomId = GenChatRoomId(reciever_email, _currentUserEmail);
+    final ChatRoomId = GenChatRoomId(reciever_email, currentUserEmail);
 
     //* defined list of what message will contain:
     final messageData = {
-      'sender': _currentUserEmail,
+      'sender': currentUserEmail,
       'User_name': _currentUser!.displayName,
       'reciever_email': reciever_email,
       'reciever_name': reciever_name,
@@ -80,8 +80,8 @@ class _ChatroompageState extends State<Chatroompage> {
 
   @override
   Widget build(BuildContext context) {
-    final _currentUserEmail = FirebaseAuth.instance.currentUser!.email!;
-    final _currentUser = FirebaseAuth.instance.currentUser;
+    final currentUserEmail = FirebaseAuth.instance.currentUser!.email!;
+    final currentUser = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
       appBar: AppBar(
@@ -212,7 +212,7 @@ class _ChatroompageState extends State<Chatroompage> {
                         final messageText = msg['message'] as String;
                         final messageTime = msg['timestamp'] as Timestamp?;
                         final senderName = msg['User_name'] as String;
-                        final isMe = _currentUser?.email == senderEmail;
+                        final isMe = currentUser?.email == senderEmail;
 
                         Timestamp? originalDate = messageTime;
                         String HourSecMin = originalDate != null
@@ -234,16 +234,14 @@ class _ChatroompageState extends State<Chatroompage> {
 
                           final previousTimeStamp =
                               previousMessage['timestamp'] as Timestamp;
-                          if (previousTimeStamp != null) {
-                            final DateTime previousDate = previousTimeStamp
-                                .toDate();
-                            if (DayMonthYear.year != previousDate.year ||
-                                DayMonthYear.month != previousDate.month ||
-                                DayMonthYear.day != previousDate.day) {
-                              showDate = true;
-                            }
+                          final DateTime previousDate = previousTimeStamp
+                              .toDate();
+                          if (DayMonthYear.year != previousDate.year ||
+                              DayMonthYear.month != previousDate.month ||
+                              DayMonthYear.day != previousDate.day) {
+                            showDate = true;
                           }
-                        }
+                                                }
 
                         if (showDate) {
                           formattedDate = DateFormat(

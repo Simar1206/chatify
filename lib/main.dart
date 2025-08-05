@@ -1,5 +1,4 @@
 import 'package:chatify/Screens/Home/all_user_screen.dart';
-import 'package:chatify/Screens/Home/chatroompage.dart';
 
 import 'package:chatify/Screens/authorisation/registration_page.dart';
 import 'package:chatify/Screens/authorisation/login_page.dart';

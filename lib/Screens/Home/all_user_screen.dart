@@ -100,32 +100,32 @@ class _AllUserScreenState extends State<AllUserScreen> {
                       final Userdata =
                           snapshot.data!.docs[index].data()
                               as Map<String, dynamic>;
-                      final User_name =
+                      final userName =
                           Userdata['User_name'].toString() ?? 'N/A';
-                      final User_email =
+                      final userEmail =
                           Userdata['User_email'].toString() ?? 'N/A';
 
-                      if (_currentUser?.email == User_email) {
+                      if (_currentUser?.email == userEmail) {
                         return const SizedBox.shrink(); // returns an empty invisible widget
                       }
 
-                      final created_at =
+                      final createdAt =
                           Userdata['created_at'] as Timestamp? ?? 'N/A';
 
-                      Timestamp? CreatedAt = created_at as Timestamp?;
+                      Timestamp? CreatedAt = createdAt as Timestamp?;
 
                       String finaldate = CreatedAt != null
                           ? DateFormat('d/MM/yyyy').format(CreatedAt.toDate())
                           : 'N/A';
 
-                      print('${User_name}\n');
-                      print('${User_email}\n');
+                      print('$userName\n');
+                      print('$userEmail\n');
 
                       if (SearchController.text.isNotEmpty &&
-                          !User_name.toLowerCase().contains(
+                          !userName.toLowerCase().contains(
                             SearchController.text.toLowerCase(),
                           ) &&
-                          !User_email.toLowerCase().contains(
+                          !userEmail.toLowerCase().contains(
                             SearchController.text.toLowerCase(),
                           )) {
                         return const SizedBox.shrink();
@@ -139,8 +139,8 @@ class _AllUserScreenState extends State<AllUserScreen> {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => Chatroompage(
-                                  reciever_email: User_email,
-                                  reciever_name: User_name,
+                                  reciever_email: userEmail,
+                                  reciever_name: userName,
                                 ),
                               ),
                             );
@@ -160,13 +160,13 @@ class _AllUserScreenState extends State<AllUserScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Name: $User_name  ',
+                                    'Name: $userName  ',
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleMedium,
                                   ),
                                   Text(
-                                    'Email:  $User_email ',
+                                    'Email:  $userEmail ',
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleMedium,
